@@ -1,0 +1,256 @@
+/* 고객 마스터 화면. */
+
+.main:has(.customer-desk) {
+  overflow: hidden;
+}
+
+.customer-desk {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(160px, 1fr) auto auto;
+  gap: 8px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.customer-toolbar,
+.customer-query,
+.customer-grid,
+.customer-tabs,
+.customer-form,
+.customer-lines-wrap {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+.customer-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.customer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.customer-actions button,
+.customer-tabs button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-actions button.is-primary {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.customer-message {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.customer-query,
+.customer-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.customer-query label,
+.customer-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customer-query input,
+.customer-query select,
+.customer-form input,
+.customer-form select,
+.customer-lines input,
+.customer-lines select {
+  height: 32px;
+  width: 100%;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.customer-form input:disabled,
+.customer-form input:read-only {
+  background: #f4f6f9;
+  color: var(--muted);
+}
+
+.customer-form label.is-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.customer-form label.is-check input {
+  width: 16px;
+  height: 16px;
+}
+
+.customer-grid,
+.customer-lines {
+  min-height: 0;
+  overflow: auto;
+  border-radius: 12px;
+}
+
+.customer-grid table,
+.customer-lines table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.customer-grid table {
+  min-width: 760px;
+}
+
+.customer-lines table {
+  min-width: 1080px;
+}
+
+.customer-grid caption,
+.customer-lines caption {
+  padding: 16px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.customer-grid th,
+.customer-lines th {
+  position: sticky;
+  top: 0;
+  padding: 8px 10px;
+  background: #f8fafc;
+  box-shadow: 0 1px 0 #e2e8f0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.customer-grid td,
+.customer-lines td {
+  padding: 8px 10px;
+  border-top: 1px solid #eef2f6;
+}
+
+.customer-lines td {
+  padding: 4px 6px;
+}
+
+.customer-grid tbody tr,
+.customer-lines tbody tr {
+  cursor: pointer;
+}
+
+.customer-grid tbody tr:hover td,
+.customer-lines tbody tr:hover td {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.customer-grid tr.is-selected td,
+.customer-grid tr.is-selected:hover td,
+.customer-lines tr.is-selected td,
+.customer-lines tr.is-selected:hover td {
+  background: rgba(29, 78, 216, 0.1);
+}
+
+.customer-grid td.is-stop {
+  color: var(--muted);
+}
+
+.customer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.customer-tabs button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.customer-tabs button[aria-selected="true"] {
+  border-color: transparent;
+  border-bottom: 2px solid #1d4ed8;
+  border-radius: 8px 8px 0 0;
+  color: #1d4ed8;
+}
+
+.customer-lines-wrap {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.customer-lines {
+  border-radius: 8px;
+}
+
+.customer-lines input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.customer-desk button:focus-visible,
+.customer-desk input:focus-visible,
+.customer-desk select:focus-visible,
+.customer-grid tbody tr:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .customer-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .customer-form label.is-check {
+    margin-top: 18px;
+  }
+}
